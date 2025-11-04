@@ -32,16 +32,16 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'daphne',
-
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'mqtt_topics.apps.MqttTopicsConfig',
+    'mqtt_topics',
     'website.apps.WebsiteConfig',
-    'grandeurs.apps.GrandeursConfig'
+    'grandeurs.apps.GrandeursConfig',
+    'dashboard.apps.DashboardConfig',
 ]
 
 MIDDLEWARE = [
@@ -126,3 +126,12 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+CHANNEL_LAYERS={
+   "default":{
+       #"BACKEND":"channels.layer.InMemoryChannelLayer"
+       "BACKEND":"channels_redis.core.RedisChannelLayer",
+       "CONFIG":{
+           "hosts":[("127.0.0.1"),6379],
+       },
+   },
+}
